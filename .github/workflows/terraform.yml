@@ -1,0 +1,15 @@
+name: Terraform CI
+on: [push]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+      - name: Terraform fmt
+        run: terraform fmt -check
+      - name: Terraform init
+        run: terraform init infra/
+      - name: Terraform plan
+        run: terraform plan -var='bucket_name=replace-me'
